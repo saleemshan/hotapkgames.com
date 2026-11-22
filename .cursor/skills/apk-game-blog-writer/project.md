@@ -26,6 +26,16 @@ Newest `updated` dates first. Infer each page's angle from section order and ope
 
 **Games** (newest `updated` first — treat older pages as template-fingerprint risk)
 
+- `content/games/bat877-game.mdx` → `/bat877-game`
+- `content/games/ac777-game.mdx` → `/ac777-game`
+- `content/games/xp777-game.mdx` → `/xp777-game`
+- `content/games/ur8-game.mdx` → `/ur8-game`
+- `content/games/fd777-game.mdx` → `/fd777-game`
+- `content/games/td1947-game.mdx` → `/td1947-game`
+- `content/games/er666-game.mdx` → `/er666-game`
+- `content/games/aj03-game.mdx` → `/aj03-game`
+- `content/games/kc99-game.mdx` → `/kc99-game`
+- `content/games/ic777-game.mdx` → `/ic777-game`
 - `content/games/y333-game.mdx` → `/y333-game`
 - `content/games/h555-game.mdx` → `/h555-game`
 - `content/games/done999-game.mdx` → `/done999-game` (display name **Done999 Game**; slug kept)

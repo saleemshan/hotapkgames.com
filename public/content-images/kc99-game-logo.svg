@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="kc99-game-bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#4c1d6e"/>
+      <stop offset="58%" stop-color="#250c38"/>
+      <stop offset="100%" stop-color="#100419"/>
+    </radialGradient>
+    <linearGradient id="kc99-game-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="48%" stop-color="#f5b82e"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="kc99-game-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="kc99-game-shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.72"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#9333ea" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#kc99-game-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="82" fill="none" stroke="url(#kc99-game-rim)" stroke-width="6"/>
+  <rect x="32" y="32" width="448" height="448" rx="68" fill="none" stroke="#c084fc" stroke-width="1.6" opacity="0.4"/>
+  <!-- Cardinal diamond accents -->
+  <polygon points="256,22 268,38 256,54 244,38" fill="#f5b82e"/>
+  <polygon points="256,458 268,474 256,490 244,474" fill="#f5b82e"/>
+  <polygon points="22,256 38,244 54,256 38,268" fill="#f5b82e"/>
+  <polygon points="458,256 474,244 490,256 474,268" fill="#f5b82e"/>
+  <!-- Soft center aura -->
+  <circle cx="256" cy="256" r="165" fill="#9333ea" opacity="0.12"/>
+  <!-- 3D shadow backplate text -->
+  <text x="256" y="295" font-family="Arial Black, Arial, sans-serif" font-size="126" font-weight="900" text-anchor="middle" fill="#000000" opacity="0.55" letter-spacing="-2">KC99</text>
+  <!-- Main embossed metallic text -->
+  <text x="256" y="289" font-family="Arial Black, Arial, sans-serif" font-size="126" font-weight="900" text-anchor="middle" fill="url(#kc99-game-metal)" stroke="#fef3c7" stroke-width="1.5" filter="url(#kc99-game-shadow)" letter-spacing="-2">KC99</text>
+</svg>

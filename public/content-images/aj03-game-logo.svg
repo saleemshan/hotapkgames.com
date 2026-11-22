@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="aj03-game-bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#0f3460"/>
+      <stop offset="58%" stop-color="#091d38"/>
+      <stop offset="100%" stop-color="#030b17"/>
+    </radialGradient>
+    <linearGradient id="aj03-game-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="48%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="aj03-game-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="50%" stop-color="#f5b82e"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <filter id="aj03-game-shadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.72"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#0ea5e9" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#aj03-game-bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="82" fill="none" stroke="url(#aj03-game-rim)" stroke-width="6"/>
+  <rect x="32" y="32" width="448" height="448" rx="68" fill="none" stroke="#f5b82e" stroke-width="1.6" opacity="0.4"/>
+  <!-- Cardinal diamond accents -->
+  <polygon points="256,22 268,38 256,54 244,38" fill="#38bdf8"/>
+  <polygon points="256,458 268,474 256,490 244,474" fill="#38bdf8"/>
+  <polygon points="22,256 38,244 54,256 38,268" fill="#38bdf8"/>
+  <polygon points="458,256 474,244 490,256 474,268" fill="#38bdf8"/>
+  <!-- Soft center aura -->
+  <circle cx="256" cy="256" r="165" fill="#0ea5e9" opacity="0.12"/>
+  <!-- 3D shadow backplate text -->
+  <text x="256" y="295" font-family="Arial Black, Arial, sans-serif" font-size="126" font-weight="900" text-anchor="middle" fill="#000000" opacity="0.55" letter-spacing="-2">AJ03</text>
+  <!-- Main embossed metallic text -->
+  <text x="256" y="289" font-family="Arial Black, Arial, sans-serif" font-size="126" font-weight="900" text-anchor="middle" fill="url(#aj03-game-metal)" stroke="#e0f2fe" stroke-width="1.5" filter="url(#aj03-game-shadow)" letter-spacing="-2">AJ03</text>
+</svg>
