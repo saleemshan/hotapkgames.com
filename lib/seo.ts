@@ -1,8 +1,25 @@
 import type { Metadata } from "next";
 
-// SEO FIX: Must match the canonical production host exactly as served.
-// Live site serves https://hotapkgames.com.pk (non-www) — keep in sync with NEXT_PUBLIC_SITE_URL.
-const PRODUCTION_FALLBACK_ORIGIN = "https://hotapkgames.com.pk";
+// Live pages 308 from hotapkgames.com.pk to www and return 200 only on www.
+// Google selects https://www.hotapkgames.com.pk as the canonical host.
+const LIVE_ORIGIN = "https://www.hotapkgames.com.pk";
+
+function toLiveOrigin(candidate: string): string {
+  try {
+    const host = new URL(candidate).hostname.toLowerCase();
+    if (
+      host === "hotapkgames.com" ||
+      host === "www.hotapkgames.com" ||
+      host === "hotapkgames.com.pk" ||
+      host === "www.hotapkgames.com.pk"
+    ) {
+      return LIVE_ORIGIN;
+    }
+  } catch {
+    return candidate;
+  }
+  return candidate;
+}
 
 export const siteConfig = {
   name: "HotAPK Games",
@@ -92,12 +109,11 @@ export function getDefaultOgImagePath(): string {
 
 export function getSiteUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-  if (fromEnv) return fromEnv;
-  // SEO FIX: Vercel provides a canonical host when NEXT_PUBLIC_SITE_URL is unset.
+  if (fromEnv) return toLiveOrigin(fromEnv);
   if (process.env.VERCEL_URL)
-    return `https://${process.env.VERCEL_URL.replace(/\/$/, "")}`;
+    return toLiveOrigin(`https://${process.env.VERCEL_URL.replace(/\/$/, "")}`);
   if (process.env.NODE_ENV === "development") return "http://localhost:3000";
-  return PRODUCTION_FALLBACK_ORIGIN;
+  return LIVE_ORIGIN;
 }
 
 /** Absolute site origin for share URLs and ported EarningGames UI (evaluated at module load). */

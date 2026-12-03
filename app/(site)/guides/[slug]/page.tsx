@@ -43,7 +43,7 @@ export async function generateMetadata({
     title,
     description: guide.description,
     authors: [{ name: guide.author, url: absoluteUrl("/") }],
-    alternates: { canonical: guide.canonical || absoluteUrl(path) },
+    alternates: { canonical: absoluteUrl(path) },
     openGraph: {
       title,
       description: guide.description,

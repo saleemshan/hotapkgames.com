@@ -67,7 +67,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: game.canonical || absoluteUrl(path) },
+    alternates: { canonical: absoluteUrl(path) },
     openGraph: {
       title,
       description,

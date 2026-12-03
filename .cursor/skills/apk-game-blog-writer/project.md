@@ -76,7 +76,7 @@ Also check `content/keyword-registry.json` so the primary keyword is unique, the
 
 ## MDX frontmatter (games)
 
-Required by Contentlayer. Author is always `HotAPK Games Editorial`. Canonical is `https://hotapkgames.com/{slug}` (games are not under `/games/`).
+Required by Contentlayer. Author is always `HotAPK Games Editorial`. Canonical is `https://www.hotapkgames.com.pk/{slug}` (games are not under `/games/`). The rendered tag comes from the live host, not a `hotapkgames.com` frontmatter value.
 
 ```yaml
 title: "…"                 # SERP title, ≤60 chars. Do NOT paste “APK Download Pakistan 2026” twice.
@@ -96,7 +96,7 @@ semanticKeywords: […]
 tags: […]
 faqSchema: true
 howToSchema: true
-canonical: "https://hotapkgames.com/{slug}"
+canonical: "https://www.hotapkgames.com.pk/{slug}"
 ogImage: "/content-images/{slug}-og.webp"
 coverImage: "/content-images/{slug}.webp"
 screenshots:               # optional; enables gallery + outline Screenshots
@@ -191,7 +191,7 @@ updatedAt: "YYYY-MM-DD"
 coverImage: "/content-images/{slug}.webp"
 tags: […]
 featured: false
-canonical: "https://hotapkgames.com/guides/{slug}"
+canonical: "https://www.hotapkgames.com.pk/guides/{slug}"
 primaryKeyword: "…"
 secondaryKeywords: […]
 semanticKeywords: […]
