@@ -401,7 +401,7 @@ function PopularKeywords() {
     "pkr365 game",
     "9999 win game download",
     "999v apk pakistan",
-    "8555bet game",
+    "kb89 game",
     "588pkr game download",
     "888pkr game",
     "color prediction Pakistan",

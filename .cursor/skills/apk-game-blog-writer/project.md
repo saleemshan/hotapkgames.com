@@ -55,7 +55,7 @@ Newest `updated` dates first. Infer each page's angle from section order and ope
 - `content/games/xk777-game.mdx` → `/xk777-game`
 - `content/games/786bet-game.mdx` → `/786bet-game`
 - `content/games/okpkr-game.mdx` → `/okpkr-game` (display name **588Pkr Game**)
-- `content/games/5555bet-game.mdx` → `/5555bet-game` (display name **8555bet Game**)
+- `content/games/5555bet-game.mdx` → `/5555bet-game` (display name **KB89 Game**; older blogs used 8555bet / 5555bet)
 - `content/games/3rr-game.mdx` → `/3rr-game` (display name **HE786 Game**)
 - `content/games/xx555-game.mdx` → `/xx555-game` (display name **777dx Game**)
 - `content/games/bro444-game.mdx` → `/bro444-game`
@@ -70,7 +70,7 @@ Newest `updated` dates first. Infer each page's angle from section order and ope
 - `content/guides/color-prediction-apps-pakistan.mdx` → `/guides/color-prediction-apps-pakistan`
 - `content/guides/earning-games-without-investment-pakistan.mdx` → `/guides/earning-games-without-investment-pakistan`
 
-Pick 3–6 of these that are actually related. Weave them into body sentences with **keyword-rich anchors** (e.g. `[8555bet colour prediction review](/5555bet-game)`). Never dump them as a list. Do **not** add a competitor-blog comparison or “why other sites disagree” section unless the user asks. Internal links to other games on this site may appear in Get Started / features prose; do not build a vs-table by default.
+Pick 3–6 of these that are actually related. Weave them into body sentences with **keyword-rich anchors** (e.g. `[KB89 Game lobby review](/5555bet-game)`). Never dump them as a list. Do **not** add a competitor-blog comparison or “why other sites disagree” section unless the user asks. Internal links to other games on this site may appear in Get Started / features prose; do not build a vs-table by default.
 
 Also check `content/keyword-registry.json` so the primary keyword is unique, then add the new entry after writing. Keep registry `secondaryKeywords` / `semanticKeywords` in sync with the MDX.
 
