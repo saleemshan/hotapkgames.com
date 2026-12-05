@@ -776,16 +776,19 @@
     "filePath": "content/games/win786-game.mdx"
   },
   "games/s1gem-game": {
-    "primaryKeyword": "s1 gem game",
+    "primaryKeyword": "s1 game",
     "secondaryKeywords": [
-      "s1 gem apk",
       "s1 game apk",
-      "s1 gem login",
-      "s1 gem apk download pakistan",
-      "s1 gem easypaisa",
-      "s1 gem jazzcash",
+      "s1 game login",
+      "s1 game apk download pakistan",
+      "s1 game registration",
+      "s1 game deposit",
+      "s1 game withdrawal",
+      "s1 game easypaisa",
+      "s1 game jazzcash",
       "s1game",
-      "s1game.com.pk"
+      "s1.game",
+      "s1 gem game"
     ],
     "semanticKeywords": [
       "easypaisa deposit",
@@ -793,8 +796,8 @@
       "sideload apk pakistan",
       "otp verification",
       "unknown apps permission",
+      "aviator crash game",
       "fortune gems slot",
-      "teen patti apk",
       "cashier logo match"
     ],
     "filePath": "content/games/s1gem-game.mdx"
