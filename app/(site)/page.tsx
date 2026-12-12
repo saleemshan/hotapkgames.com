@@ -403,6 +403,7 @@ function PopularKeywords() {
     "999v apk pakistan",
     "kb89 game",
     "588pkr game download",
+    "xx555 game",
     "888pkr game",
     "color prediction Pakistan",
     "earning app JazzCash",
