@@ -42,7 +42,7 @@ Newest `updated` dates first. Infer each page's angle from section order and ope
 - `content/games/pk1947-game.mdx` → `/pk1947-game`
 - `content/games/k666-game.mdx` → `/k666-game`
 - `content/games/x666-game.mdx` → `/x666-game`
-- `content/games/win786-game.mdx` → `/win786-game` (not 786BET)
+- `content/games/win786-game.mdx` → `/win786-game` (display name **K786 Game**; older blogs used Win786 / W786; not 786BET)
 - `content/games/s1gem-game.mdx` → `/s1gem-game` (display name **S1 Game**)
 - `content/games/pkr365-game.mdx` → `/pkr365-game`
 - `content/games/92blaze-game.mdx` → `/92blaze-game`
