@@ -4,6 +4,8 @@ import matter from 'gray-matter';
 
 const contentDir = path.join(process.cwd(), 'content');
 const registryPath = path.join(contentDir, 'keyword-registry.json');
+/** Preferred live origin — must match lib/seo.ts LIVE_ORIGIN / getSiteUrl(). */
+const LIVE_ORIGIN = 'https://www.hotapkgames.com.pk';
 
 // Helper to get all MDX files
 function getMdxFiles(dir) {
@@ -21,6 +23,22 @@ function getMdxFiles(dir) {
   return results;
 }
 
+/** Expected public path for Contentlayer url resolve (games → /slug, guides → /guides/slug). */
+function expectedCanonicalPath(filePath, slug) {
+  const rel = path.relative(contentDir, filePath).replace(/\\/g, '/');
+  if (rel.startsWith('guides/')) return `/guides/${slug}`;
+  if (rel.startsWith('apps/')) return `/apps/${slug}`;
+  // games and root articles use /${slug}
+  return `/${slug}`;
+}
+
+function parseDateValue(value) {
+  if (value == null || value === '') return null;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
 const files = getMdxFiles(contentDir);
 let registry = {};
 if (fs.existsSync(registryPath)) {
@@ -34,6 +52,8 @@ const report = {
   faqs: { pass: false, failures: [] },
   internalLinks: { pass: false, failures: [] },
   frontmatter: { pass: true, failures: [] },
+  dates: { pass: true, failures: [] },
+  canonical: { pass: true, failures: [] },
   similarity: { pass: true, warnings: [] }
 };
 
@@ -88,11 +108,56 @@ files.forEach(file => {
   }
 
   // 5. Frontmatter Fields
-  const required = ['title', 'slug', 'description', 'primaryKeyword', 'canonical'];
+  const required = ['title', 'slug', 'description', 'primaryKeyword', 'canonical', 'publishedAt', 'updatedAt'];
   const missing = required.filter(k => !data[k]);
   if (missing.length > 0) {
     report.frontmatter.pass = false;
     report.frontmatter.failures.push(`${path.basename(file)} missing: ${missing.join(', ')}`);
+  }
+
+  // 5b. Date consistency (sitemap lastmod accuracy)
+  // When you genuinely edit an article, bump updatedAt so sitemap lastmod moves.
+  const publishedAt = parseDateValue(data.publishedAt);
+  const updatedAt = parseDateValue(data.updatedAt);
+  if (!publishedAt) {
+    report.dates.pass = false;
+    report.dates.failures.push(`${path.basename(file)} invalid or missing publishedAt`);
+  }
+  if (!updatedAt) {
+    report.dates.pass = false;
+    report.dates.failures.push(`${path.basename(file)} invalid or missing updatedAt`);
+  }
+  if (publishedAt && updatedAt && updatedAt.getTime() < publishedAt.getTime()) {
+    report.dates.pass = false;
+    report.dates.failures.push(
+      `${path.basename(file)} updatedAt (${data.updatedAt}) is before publishedAt (${data.publishedAt})`,
+    );
+  }
+
+  // 5c. Canonical must match www live origin + Contentlayer path
+  if (data.canonical && data.slug) {
+    const expectedPath = expectedCanonicalPath(file, String(data.slug));
+    const expected = `${LIVE_ORIGIN}${expectedPath}`;
+    let canonicalOk = false;
+    try {
+      const u = new URL(String(data.canonical));
+      const normalized = `${u.origin}${u.pathname.replace(/\/$/, '') || ''}`;
+      const expectedNorm = expected.replace(/\/$/, '');
+      canonicalOk =
+        u.protocol === 'https:' &&
+        u.hostname === 'www.hotapkgames.com.pk' &&
+        normalized === expectedNorm &&
+        !u.search &&
+        !u.hash;
+    } catch {
+      canonicalOk = false;
+    }
+    if (!canonicalOk) {
+      report.canonical.pass = false;
+      report.canonical.failures.push(
+        `${path.basename(file)} canonical "${data.canonical}" ≠ expected "${expected}"`,
+      );
+    }
   }
 
   // Prepare for similarity check
@@ -152,8 +217,26 @@ if (!report.similarity.pass) {
   md += `- Found ${report.similarity.warnings.length} pairs exceeding 30% trigram similarity. These need unique rewriting angles.\n`;
 }
 
-md += `\n## 7. Schema Validation & 8. Lighthouse\n`;
+md += `\n## 7. Date Consistency (publishedAt / updatedAt): ${report.dates.pass ? '✅ PASS' : '❌ FAIL'}\n`;
+if (!report.dates.pass) {
+  md += `- ${report.dates.failures.length} date issue(s). Sitemap lastmod uses updatedAt — fix invalid dates and never leave updatedAt before publishedAt.\n`;
+  report.dates.failures.slice(0, 20).forEach((f) => { md += `  - ${f}\n`; });
+  if (report.dates.failures.length > 20) md += `  - …and ${report.dates.failures.length - 20} more\n`;
+}
+md += `\n> **Editorial:** When you genuinely change article body or meta, bump \`updatedAt\` to the edit date so Google sees a real lastmod change after deploy.\n`;
+
+md += `\n## 8. Canonical Host/Path: ${report.canonical.pass ? '✅ PASS' : '❌ FAIL'}\n`;
+if (!report.canonical.pass) {
+  md += `- ${report.canonical.failures.length} canonical mismatch(es). Expected \`https://www.hotapkgames.com.pk\` + Contentlayer path (games: \`/slug\`, guides: \`/guides/slug\`).\n`;
+  report.canonical.failures.slice(0, 20).forEach((f) => { md += `  - ${f}\n`; });
+  if (report.canonical.failures.length > 20) md += `  - …and ${report.canonical.failures.length - 20} more\n`;
+}
+
+md += `\n## 9. Schema Validation & 10. Lighthouse\n`;
 md += `> **Manual Verification Required:** Please run the Next.js dev server and use Google's Rich Results Test tool to validate the schemas, and Chrome DevTools to run Lighthouse for the 95+ SEO score.\n`;
 
 fs.writeFileSync('quality_gate_report.md', md, 'utf-8');
 console.log('✅ Quality gate report generated: quality_gate_report.md');
+if (!report.dates.pass || !report.canonical.pass) {
+  console.log('❌ Date and/or canonical checks failed — see quality_gate_report.md');
+}
