@@ -9,9 +9,15 @@ interface DownloadButtonProps {
   url: string;
   gameName: string;
   sticky?: boolean;
+  label?: string;
 }
 
-export function DownloadButton({ url, gameName, sticky = false }: DownloadButtonProps) {
+export function DownloadButton({
+  url,
+  gameName,
+  sticky = false,
+  label = "Download APK",
+}: DownloadButtonProps) {
   const handleClick = () => {
     track("download_click", { game: gameName, url });
     sendSupabaseEvent("download_click", { game: gameName, url });
@@ -27,7 +33,7 @@ export function DownloadButton({ url, gameName, sticky = false }: DownloadButton
       className="flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl gradient-primary px-4 sm:px-6 h-12 sm:h-14 text-base sm:text-lg font-heading font-bold text-white shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-[1.02] transition-all motion-safe:animate-pulse hover:animate-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
-      <span className="truncate">Download APK</span>
+      <span className="truncate">{label}</span>
     </a>
   );
 

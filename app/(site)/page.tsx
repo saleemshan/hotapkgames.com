@@ -395,6 +395,17 @@ function HowToDownload() {
   );
 }
 
+const POPULAR_SEARCH_HREFS: Record<string, string> = {
+  "92blaze game": "/92blaze-game",
+  "pkr365 game": "/pkr365-game",
+  "9999 win game download": "/9999win-game",
+  "999v apk pakistan": "/p999-game",
+  "kb89 game": "/5555bet-game",
+  "588pkr game download": "/okpkr-game",
+  "xx555 game": "/xx555-game",
+  "casino game APK 2026": "/category/casino-games",
+};
+
 function PopularKeywords() {
   const keywords = [
     "92blaze game",
@@ -417,14 +428,20 @@ function PopularKeywords() {
         Popular Searches
       </h2>
       <div className="flex flex-wrap gap-2">
-        {keywords.map((kw) => (
-          <span
-            key={kw}
-            className="cursor-default rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-          >
-            {kw}
-          </span>
-        ))}
+        {keywords.map((kw) => {
+          const href = POPULAR_SEARCH_HREFS[kw];
+          const className =
+            "rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary";
+          return href ? (
+            <Link key={kw} href={href} className={className}>
+              {kw}
+            </Link>
+          ) : (
+            <span key={kw} className={`cursor-default ${className}`}>
+              {kw}
+            </span>
+          );
+        })}
       </div>
     </section>
   );
@@ -512,6 +529,35 @@ export default async function HomePage() {
             We provide independent, malware-scanned downloads for color prediction, casino, lottery, and slots platforms. 
             Check verified install steps, mirror links, and EasyPaisa or JazzCash withdrawal timelines for every game before you play.
           </p>
+        </section>
+
+        <section>
+          <h2 className="mb-3 font-heading text-2xl font-bold">
+            Casino and earning APKs people search now
+          </h2>
+          <p className="mb-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            These listings already get search demand. Open the guide for download,
+            login, and wallet checks before you sideload.
+          </p>
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { href: "/pkr365-game", label: "PKR365 game APK download" },
+              { href: "/okpkr-game", label: "588pkr login and APK download" },
+              { href: "/xx555-game", label: "xx555 game APK download" },
+              { href: "/category/casino-games", label: "Casino game APK list Pakistan" },
+              { href: "/win786-game", label: "K786 game APK download" },
+              { href: "/s98-game", label: "AV777 game APK download" },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="block rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground transition hover:border-primary/40 hover:text-primary"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <Suspense fallback={<GridSkeleton />}>

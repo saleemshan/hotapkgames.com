@@ -8,7 +8,9 @@ import { DownloadMirrorLinks } from "@/components/detail/DownloadMirrorLinks";
 import { FAQSection } from "@/components/detail/FAQSection";
 import { ScreenshotGallery } from "@/components/detail/ScreenshotGallery";
 import { TagList } from "@/components/detail/TagList";
+import { GameApkSnapshot } from "@/components/game/GameApkSnapshot";
 import { GameHero } from "@/components/game/GameHero";
+import { GameOpenPopup } from "@/components/game/GameOpenPopup";
 import { GameRiskNotice } from "@/components/game/GameRiskNotice";
 import { InArticleDownloadCta } from "@/components/game/InArticleDownloadCta";
 import { DownloadButton } from "@/components/game/DownloadButton";
@@ -33,6 +35,7 @@ import {
   getRelatedGames,
 } from "@/lib/content";
 import { getPrimaryDownloadUrl } from "@/lib/download-links";
+import { formatGamePopupName } from "@/lib/game-popup-name";
 import { resolveGameDetailExtras } from "@/lib/game-detail-extras";
 import { extractMdxH2Outline } from "@/lib/mdx-h2-outline";
 import { getReviewsForGame } from "@/lib/reviews";
@@ -178,6 +181,37 @@ export default async function RootGameDetailPage({
 
         <GameHero game={earningGame} />
 
+        {downloadHref ? (
+          <>
+            <GameApkSnapshot
+              name={formatGamePopupName(game.primaryKeyword, game.title)}
+              version={extras.displayVersion}
+              size={extras.displaySize}
+              platform={
+                game.requirements &&
+                !/^unverified$/i.test(game.requirements.trim())
+                  ? game.requirements
+                  : "Android APK"
+              }
+              downloadUrl={downloadHref}
+            />
+            <GameOpenPopup
+              slug={slug}
+              name={formatGamePopupName(game.primaryKeyword, game.title)}
+              version={extras.displayVersion}
+              size={extras.displaySize}
+              platform={
+                game.requirements &&
+                !/^unverified$/i.test(game.requirements.trim())
+                  ? game.requirements
+                  : "Android APK"
+              }
+              iconUrl={game.coverImage || null}
+              downloadUrl={downloadHref}
+            />
+          </>
+        ) : null}
+
         <div className="mt-4">
           <GameRiskNotice />
         </div>
@@ -267,7 +301,14 @@ export default async function RootGameDetailPage({
                 hasScreenshots={game.screenshots.length > 0}
                 hasFaq={game.faqs.length > 0}
                 hasDownload={game.downloadLinks.length > 0}
-                extraItems={articleOutline}
+                extraItems={
+                  downloadHref
+                    ? [
+                        { href: "#apk-details", label: "APK details" },
+                        ...articleOutline,
+                      ]
+                    : articleOutline
+                }
               />
               <Suspense
                 fallback={

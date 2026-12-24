@@ -73,10 +73,59 @@ export default async function CategoryPage({
       <Breadcrumb items={[{ name: label, href: `/category/${category}` }]} />
 
       <div className="mb-8">
-        <h1 className="font-heading text-3xl font-bold">{label}</h1>
+        <h1 className="font-heading text-3xl font-bold">
+          {category === "casino-games"
+            ? "Casino game APKs in Pakistan"
+            : label}
+        </h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
           {CATEGORY_DESCRIPTIONS[category]}
         </p>
+        {category === "casino-games" ? (
+          <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              This hub lists casino game APKs people already search in Pakistan,
+              with the latest version notes on each review. Open a listing for
+              login steps, sideload checks, and JazzCash or EasyPaisa cashier
+              matches. Chance play is entertainment for adults 18+, not a wage.
+            </p>
+            <p>
+              Start with{" "}
+              <Link href="/pkr365-game" className="text-primary hover:underline">
+                PKR365 game APK
+              </Link>
+              ,{" "}
+              <Link href="/okpkr-game" className="text-primary hover:underline">
+                588pkr login and APK download
+              </Link>
+              ,{" "}
+              <Link href="/9999win-game" className="text-primary hover:underline">
+                9999 Win Game
+              </Link>
+              ,{" "}
+              <Link href="/s98-game" className="text-primary hover:underline">
+                AV777 game APK
+              </Link>
+              ,{" "}
+              <Link href="/666c-game" className="text-primary hover:underline">
+                666C game login
+              </Link>
+              ,{" "}
+              <Link href="/ac777-game" className="text-primary hover:underline">
+                AC777 game APK
+              </Link>
+              , or{" "}
+              <Link href="/k666-game" className="text-primary hover:underline">
+                K666 game APK
+              </Link>
+              . For a lottery-plus-casino mix that is listed separately, see{" "}
+              <Link href="/xx555-game" className="text-primary hover:underline">
+                xx555 game APK
+              </Link>
+              .
+            </p>
+          </div>
+        ) : null}
       </div>
 
       <div className="mb-6 flex flex-wrap gap-2">

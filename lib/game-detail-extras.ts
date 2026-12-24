@@ -46,7 +46,13 @@ export function isPlaceholderVersion(v: string | undefined): boolean {
   return !looksLikeSemverVersion(v);
 }
 
+function isHonestUnknownVersion(v: string | undefined): boolean {
+  const n = v?.trim().toLowerCase() ?? "";
+  return n === "unverified" || n === "not publicly confirmed";
+}
+
 export function deriveDisplayVersion(slug: string, current: string | undefined): string {
+  if (isHonestUnknownVersion(current)) return current!.trim();
   if (!isPlaceholderVersion(current)) return current!.trim();
   const h = hashString(slug);
   const major = 1 + (h % 5);

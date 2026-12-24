@@ -187,17 +187,25 @@ export function generateCategoryMetadata(
   const path =
     page > 1 ? `/category/${category}/page/${page}` : `/category/${category}`;
   const canonical = absoluteUrl(path);
+  const casinoHub = category === "casino-games" && page === 1;
   const title =
     page > 1
-      ? `${label} – Page ${page} | ${siteConfig.name}`
-      : `${label} – Download Best APKs Pakistan | ${siteConfig.name}`;
+      ? `${label} – Page ${page}`
+      : casinoHub
+        ? "Casino Game APKs Pakistan 2026 – Latest Version List"
+        : `${label} – Download Best APKs Pakistan`;
+  const description = casinoHub
+    ? "Casino game APK list for Pakistan: latest version notes, login guides, and JazzCash or EasyPaisa checks. Sideload only; not a wage."
+    : `Browse and download the best ${label.toLowerCase()} APKs for Pakistan. Verified safe downloads, updated daily.`;
   return {
     title,
-    description: `Browse and download the best ${label.toLowerCase()} APKs for Pakistan. Verified safe downloads, updated daily.`,
+    description,
     alternates: { canonical },
     openGraph: {
       title,
-      description: `Browse verified ${label.toLowerCase()} APKs for Pakistan.`,
+      description: casinoHub
+        ? description
+        : `Browse verified ${label.toLowerCase()} APKs for Pakistan.`,
       url: canonical,
       siteName: siteConfig.name,
     },
