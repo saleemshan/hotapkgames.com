@@ -48,7 +48,7 @@ Newest `updated` dates first. Infer each page's angle from section order and ope
 - `content/games/92blaze-game.mdx` → `/92blaze-game`
 - `content/games/y999-game.mdx` → `/y999-game`
 - `content/games/88ka-game.mdx` → `/88ka-game` (display name **999q Game**)
-- `content/games/p999-game.mdx` → `/p999-game` (display name **999V Game**)
+- `content/games/p999-game.mdx` → `/p999-game` (display name **P999 Game**; older searches used 999V; publisher lobby named here is 88p999.com)
 - `content/games/pak14-game.mdx` → `/pak14-game`
 - `content/games/s98-game.mdx` → `/s98-game` (display name **AV777 Game**)
 - `content/games/zor77-game.mdx` → `/zor77-game` (display name **S25 Game**; older blogs used ZOR77)
