@@ -36,7 +36,8 @@ export async function generateMetadata({
   const { category } = await params;
   if (!VALID_CATEGORIES.includes(category as Category))
     return { title: "Not Found" };
-  return generateCategoryMetadata(category);
+  const { total } = await getGamesByCategory(category as Category);
+  return generateCategoryMetadata(category, 1, total);
 }
 
 export function generateStaticParams() {

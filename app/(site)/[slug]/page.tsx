@@ -10,7 +10,6 @@ import { ScreenshotGallery } from "@/components/detail/ScreenshotGallery";
 import { TagList } from "@/components/detail/TagList";
 import { GameApkSnapshot } from "@/components/game/GameApkSnapshot";
 import { GameHero } from "@/components/game/GameHero";
-import { GameOpenPopup } from "@/components/game/GameOpenPopup";
 import { GameRiskNotice } from "@/components/game/GameRiskNotice";
 import { InArticleDownloadCta } from "@/components/game/InArticleDownloadCta";
 import { DownloadButton } from "@/components/game/DownloadButton";
@@ -156,8 +155,6 @@ export default async function RootGameDetailPage({
         slugPath={game.url}
         coverImage={game.coverImage}
         screenshots={game.screenshots}
-        rating={game.rating}
-        votes={game.votes}
         softwareVersion={extras.displayVersion}
         fileSize={extras.displaySize}
         datePublished={game.publishedAt}
@@ -182,34 +179,18 @@ export default async function RootGameDetailPage({
         <GameHero game={earningGame} />
 
         {downloadHref ? (
-          <>
-            <GameApkSnapshot
-              name={formatGamePopupName(game.primaryKeyword, game.title)}
-              version={extras.displayVersion}
-              size={extras.displaySize}
-              platform={
-                game.requirements &&
-                !/^unverified$/i.test(game.requirements.trim())
-                  ? game.requirements
-                  : "Android APK"
-              }
-              downloadUrl={downloadHref}
-            />
-            <GameOpenPopup
-              slug={slug}
-              name={formatGamePopupName(game.primaryKeyword, game.title)}
-              version={extras.displayVersion}
-              size={extras.displaySize}
-              platform={
-                game.requirements &&
-                !/^unverified$/i.test(game.requirements.trim())
-                  ? game.requirements
-                  : "Android APK"
-              }
-              iconUrl={game.coverImage || null}
-              downloadUrl={downloadHref}
-            />
-          </>
+          <GameApkSnapshot
+            name={formatGamePopupName(game.primaryKeyword, game.title)}
+            version={extras.displayVersion}
+            size={extras.displaySize}
+            platform={
+              game.requirements &&
+              !/^unverified$/i.test(game.requirements.trim())
+                ? game.requirements
+                : "Android APK"
+            }
+            downloadUrl={downloadHref}
+          />
         ) : null}
 
         <div className="mt-4">
@@ -276,16 +257,18 @@ export default async function RootGameDetailPage({
               <FAQSection faqs={game.faqs} />
             </div>
 
-            <section id="download" className="scroll-mt-28 space-y-4">
-              <h2 className="font-heading text-2xl font-bold text-foreground">
-                Download
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                Updated {formatPkDate(game.updatedAt)} · verify file size (
-                {extras.displaySize}) after download.
-              </p>
-              <DownloadMirrorLinks links={game.downloadLinks} />
-            </section>
+            {game.downloadLinks.length > 0 ? (
+              <section id="download" className="scroll-mt-28 space-y-4">
+                <h2 className="font-heading text-2xl font-bold text-foreground">
+                  Download
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Updated {formatPkDate(game.updatedAt)} · verify file size (
+                  {extras.displaySize}) after download.
+                </p>
+                <DownloadMirrorLinks links={game.downloadLinks} />
+              </section>
+            ) : null}
 
             <RelatedGames games={relatedEarning} />
           </div>

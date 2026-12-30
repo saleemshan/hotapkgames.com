@@ -18,9 +18,6 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 86400,
     /** Explicit whitelist for `next/image` `quality`; avoids warnings + SSR/client URL drift. */
     qualities: [50, 70, 75],
-    remotePatterns: [
-      { protocol: "https", hostname: "placehold.co", pathname: "/**" },
-    ],
   },
   headers: async () => [
     {
@@ -55,7 +52,16 @@ const nextConfig: NextConfig = {
     },
   ],
   async redirects() {
-    return [];
+    return [
+      // `/categories/*` duplicated `/category/*`; keep only the latter.
+      {
+        source:
+          "/categories/:category(casino-games|color-prediction|card-games|sports-betting)",
+        destination: "/category/:category",
+        permanent: true,
+      },
+      { source: "/categories/:path*", destination: "/games", permanent: true },
+    ];
   },
 };
 

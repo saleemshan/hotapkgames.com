@@ -53,9 +53,8 @@ export async function generateMetadata({
     GAME_CATS.includes(sp.category as (typeof GAME_CATS)[number])
       ? sp.category
       : undefined;
-  const sort = (typeof sp.sort === "string" ? sp.sort : "latest") as SortValue;
-  // SEO FIX: Explicit self-canonical for every facet + page (never inherit root "/").
-  const path = buildListingSearchPath("/games", { category: cat, sort, page });
+  // Canonical omits `sort`: it only reorders the same listings.
+  const path = buildListingSearchPath("/games", { category: cat, page });
   const canonical = absoluteUrl(path);
   const gameCount = getAllGames().length;
   const title =
@@ -132,7 +131,6 @@ export default async function GamesPage({
 
   const listingPath = buildListingSearchPath("/games", {
     category: cat,
-    sort,
     page: safePage,
   });
   const listingUrl = absoluteUrl(listingPath);

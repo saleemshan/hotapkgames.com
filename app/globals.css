@@ -169,6 +169,102 @@
     box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
   }
 
+  /* Star rating: one element, five masked stars, fill level from --fill */
+  .stars {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 5em;
+    height: 1em;
+    line-height: 1;
+    background: linear-gradient(
+      90deg,
+      var(--color-yellow-400) var(--fill, 0%),
+      color-mix(in oklab, var(--muted-foreground) 30%, transparent) var(--fill, 0%)
+    );
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' %3E%3Cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3E%3C/svg%3E") 0 0 / 1em 1em repeat-x;
+  }
+  .rating {
+    @apply flex items-center gap-1.5 text-muted-foreground;
+  }
+  .rating b {
+    @apply font-semibold text-yellow-400;
+  }
+
+  /* Repeated listing card. Kept out of utilities to keep page HTML small. */
+  .game-card {
+    @apply relative overflow-hidden rounded-xl bg-card px-4 py-8 text-sm text-card-foreground ring-1 ring-foreground/10 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5;
+  }
+  .game-card-compact {
+    @apply hover:-translate-y-0.5;
+  }
+  .game-card-main {
+    @apply flex gap-3;
+  }
+  .game-card-main > img,
+  .game-card-initial {
+    @apply size-16 shrink-0 rounded-xl bg-muted object-cover;
+  }
+  .game-card-initial {
+    @apply flex items-center justify-center text-xl font-bold text-white;
+  }
+  .game-card-main > div {
+    @apply min-w-0 flex-1;
+  }
+  .game-card-head {
+    @apply flex items-start justify-between gap-2;
+  }
+  .game-card h3 {
+    @apply truncate text-sm font-semibold transition-colors dark:text-purple-400;
+  }
+  .game-card:hover h3 {
+    @apply text-purple-700 dark:text-purple-400;
+  }
+  .game-card p {
+    @apply mt-0.5 text-xs text-muted-foreground;
+  }
+  .game-card .rating {
+    @apply mt-1;
+  }
+  .game-card .game-card-desc {
+    @apply mt-2 line-clamp-2 leading-relaxed;
+  }
+  .game-card-actions {
+    @apply mt-3 flex items-center gap-2;
+  }
+  .game-card-cta {
+    @apply flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-white transition-transform hover:scale-[1.02];
+  }
+  .game-card-cta::before {
+    content: "";
+    @apply size-3.5 bg-current;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .game-card-details {
+    @apply rounded-lg border border-border px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-purple-700 hover:text-foreground dark:border-purple-400/40;
+  }
+
+  .version-badge {
+    @apply inline-flex h-5 w-fit shrink-0 items-center justify-center rounded-4xl border px-2 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .version-badge.is-new {
+    @apply border-emerald-500/30 bg-emerald-500/20 text-emerald-400;
+  }
+  .version-badge.is-updated {
+    @apply border-blue-500/30 bg-blue-500/20 text-blue-400;
+  }
+  .version-badge.is-hot {
+    @apply border-red-500/30 bg-red-500/20 text-red-400;
+  }
+
+  .check-links > a {
+    @apply flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary;
+  }
+  .check-links > a::before {
+    content: "";
+    @apply size-4 shrink-0 bg-green-500;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.801 10A10 10 0 1 1 17 3.335M9 11l3 3L22 4'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
   /* MDX long-form: semantic tokens only */
 
   /* Contain ALL overflow so no child ever causes horizontal page scroll */

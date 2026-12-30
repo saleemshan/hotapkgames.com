@@ -40,9 +40,8 @@ export async function generateMetadata({
     typeof sp.category === "string" && APP_CATS.includes(sp.category as (typeof APP_CATS)[number])
       ? sp.category
       : undefined;
-  const sort = (typeof sp.sort === "string" ? sp.sort : "latest") as SortValue;
-  // SEO FIX: Explicit self-canonical for every facet + page (never inherit root "/").
-  const path = buildListingSearchPath("/apps", { category: cat, sort, page });
+  // Canonical omits `sort`: it only reorders the same listings.
+  const path = buildListingSearchPath("/apps", { category: cat, page });
   const canonical = absoluteUrl(path);
   const catTitle =
     cat === "tools"
@@ -65,7 +64,8 @@ export async function generateMetadata({
     description:
       "Tools, injectors, and utilities for Pakistani Android users—structured APK metadata, mirrors, and editorial notes.",
     alternates: { canonical },
-    robots: page > 1 ? { index: false, follow: true } : { index: true, follow: true },
+    // Indexable only once there are apps to list.
+    robots: { index: page === 1 && getAllApps().length > 0, follow: true },
     openGraph: {
       title,
       url: canonical,
@@ -130,7 +130,6 @@ export default async function AppsPage({
 
   const listingPath = buildListingSearchPath("/apps", {
     category: cat,
-    sort,
     page: safePage,
   });
   const listingUrl = absoluteUrl(listingPath);

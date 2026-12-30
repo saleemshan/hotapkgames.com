@@ -104,8 +104,6 @@ export default async function AppDetailPage({
           name={app.title}
           description={app.shortDescription}
           slugPath={app.url}
-          rating={app.rating}
-          votes={app.votes}
           kind="app"
           coverImage={app.coverImage}
           screenshots={app.screenshots}

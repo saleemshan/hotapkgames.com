@@ -148,14 +148,6 @@ export function getGameCategorySlugs(): string[] {
   return [...s];
 }
 
-export function getAllCategorySlugs(): string[] {
-  return [...new Set([...getAppCategorySlugs(), ...getGameCategorySlugs()])];
-}
-
-export function getAppsByCategory(category: string): App[] {
-  return getAllApps().filter((a) => a.category === category);
-}
-
 export function getGamesByCategory(category: string): Game[] {
   return getAllGames().filter((g) => g.category === category);
 }

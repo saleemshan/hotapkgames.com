@@ -43,8 +43,6 @@ export function GamePageJsonLd({
   slugPath,
   coverImage,
   screenshots,
-  rating,
-  votes,
   softwareVersion,
   fileSize,
   datePublished,
@@ -64,8 +62,6 @@ export function GamePageJsonLd({
   slugPath: string;
   coverImage?: string;
   screenshots?: string[];
-  rating: number;
-  votes: number;
   softwareVersion?: string;
   fileSize?: string;
   datePublished: string | Date;
@@ -102,13 +98,6 @@ export function GamePageJsonLd({
   ].map((s) => s.trim()).filter(Boolean);
   const keywords =
     keywordParts.length > 0 ? [...new Set(keywordParts)].join(", ") : undefined;
-
-  const voteInt = Math.floor(Number(votes));
-  const listingRating = clampRating(rating);
-  const showListingAggregate =
-    listingRating != null &&
-    Number.isFinite(voteInt) &&
-    voteInt >= MIN_PUBLIC_AGGREGATE_REVIEWS;
 
   // Reviews are nested under `MobileApplication.review`; do not set `itemReviewed`
   // (Google Search Console: nested parent + itemReviewed = directional conflict).
@@ -174,16 +163,9 @@ export function GamePageJsonLd({
   if (published) mobileApp.datePublished = published;
   if (modified) mobileApp.dateModified = modified;
   if (keywords) mobileApp.keywords = keywords;
-  // Only mark up aggregates when the listing has enough genuine votes or reviews.
-  if (showListingAggregate && listingRating != null) {
-    mobileApp.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: Math.round(listingRating * 10) / 10,
-      ratingCount: voteInt,
-      bestRating: RATING_MAX,
-      worstRating: RATING_MIN,
-    };
-  } else if (reviewNodes.length >= MIN_PUBLIC_AGGREGATE_REVIEWS) {
+  // Aggregate only from real reader reviews. Never from frontmatter
+  // `rating`/`votes`, which are defaults rather than collected votes.
+  if (reviewNodes.length >= MIN_PUBLIC_AGGREGATE_REVIEWS) {
     const reviewRatings = reviewNodes.map(
       (r) => (r.reviewRating as { ratingValue: number }).ratingValue,
     );

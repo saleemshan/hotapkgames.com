@@ -141,6 +141,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const slug of EARNING_CATEGORY_SLUGS) {
     // All games in category (not page-1 only) so lastmod tracks genuine updates.
     const allInCategory = getGamesByCategory(slug);
+    // Empty hubs are noindex (`generateCategoryMetadata`); keep them out too.
+    if (allInCategory.length === 0) continue;
     const categoryLastModified = latestModified(
       ...allInCategory.map((g) => g.updatedAt),
     );
@@ -198,7 +200,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Only the 4 VALID_CATEGORIES hubs exist at `/category/[category]` (see
   // app/(site)/category/[category]/page.tsx). Other Contentlayer category
   // values (e.g. earning-games) 404 there — never put them in the sitemap.
-  // `/categories/[slug]` is a separate listing route; do not mix redirect/alternate paths here.
 
   // Omit thin tags (noindex); include lastmod from tagged content when indexable.
   const tags = [...getTagSlugMap().keys()]

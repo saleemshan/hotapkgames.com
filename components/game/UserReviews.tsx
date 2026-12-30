@@ -1,5 +1,6 @@
 import { Star, ThumbsUp } from "lucide-react";
 
+import { Stars } from "@/components/game/Stars";
 import { MIN_PUBLIC_AGGREGATE_REVIEWS } from "@/lib/review-display";
 
 export interface UserReview {
@@ -53,12 +54,7 @@ export function UserReviews({ reviews, gameName, heading }: UserReviewsProps) {
               {avgRating.toFixed(1)}
             </div>
             <div className="mt-1 flex justify-center gap-0.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star
-                  key={i}
-                  className={`h-4 w-4 ${i < Math.round(avgRating) ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground/30"}`}
-                />
-              ))}
+              <Stars filled={Math.round(avgRating)} size={16} />
             </div>
             <p className="mt-1 text-xs text-muted-foreground">
               {reviews.length} reviews
@@ -100,14 +96,7 @@ export function UserReviews({ reviews, gameName, heading }: UserReviewsProps) {
                   <p className="text-xs text-muted-foreground">{review.city} • {review.date}</p>
                 </div>
               </div>
-              <div className="flex gap-0.5">
-                {Array.from({ length: 5 }).map((_, j) => (
-                  <Star
-                    key={j}
-                    className={`h-3 w-3 ${j < review.rating ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground/30"}`}
-                  />
-                ))}
-              </div>
+              <Stars filled={review.rating} size={12} />
             </div>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{review.comment}</p>
             <div className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">

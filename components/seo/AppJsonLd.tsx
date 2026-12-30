@@ -2,10 +2,7 @@ import { absoluteUrl } from "@/lib/seo";
 
 import { JsonLd } from "@/components/seo/JsonLd";
 
-const MIN_VOTES_FOR_AGGREGATE_RATING = 5;
 const MAX_SCREENSHOTS = 8;
-const BEST_RATING = 5;
-const WORST_RATING = 1;
 
 function toIsoDate(d: string | Date | undefined): string | undefined {
   if (d == null) return undefined;
@@ -27,34 +24,10 @@ function appCategoryToSchema(category: string): string {
   }
 }
 
-/** Google-rich-result-safe aggregate: numeric bounds, positive integer count, single parent @type. */
-function buildAggregateRatingBlock(
-  rating: number,
-  votes: number,
-): Record<string, unknown> | null {
-  const voteInt = Math.floor(Number(votes));
-  if (!Number.isFinite(voteInt) || voteInt < MIN_VOTES_FOR_AGGREGATE_RATING) {
-    return null;
-  }
-  let rv = Number(rating);
-  if (!Number.isFinite(rv)) return null;
-  rv = Math.min(BEST_RATING, Math.max(WORST_RATING, rv));
-  const rounded = Math.round(rv * 10) / 10;
-  return {
-    "@type": "AggregateRating",
-    ratingValue: rounded,
-    bestRating: BEST_RATING,
-    worstRating: WORST_RATING,
-    ratingCount: Math.max(1, voteInt),
-  };
-}
-
 export function SoftwareApplicationJsonLd({
   name,
   description,
   slugPath,
-  rating,
-  votes,
   kind,
   coverImage,
   screenshots = [],
@@ -68,8 +41,6 @@ export function SoftwareApplicationJsonLd({
   name: string;
   description: string;
   slugPath: string;
-  rating: number;
-  votes: number;
   kind: "game" | "app";
   coverImage?: string;
   screenshots?: string[];
@@ -102,7 +73,6 @@ export function SoftwareApplicationJsonLd({
       ? "GameApplication"
       : appCategoryToSchema(categoryKey ?? "apps");
 
-  // SEO FIX: Single concrete @type (no array) — avoids GSC treating aggregateRating like orphan Review snippets (itemReviewed errors).
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": kind === "game" ? "MobileApplication" : "SoftwareApplication",
@@ -126,9 +96,6 @@ export function SoftwareApplicationJsonLd({
   if (published) data.datePublished = published;
   if (modified) data.dateModified = modified;
   if (keywords) data.keywords = keywords;
-
-  const agg = buildAggregateRatingBlock(rating, votes);
-  if (agg) data.aggregateRating = agg;
 
   return <JsonLd data={data} />;
 }

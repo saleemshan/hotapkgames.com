@@ -10,7 +10,6 @@ export interface GameApkSnapshotProps {
 
 /**
  * Server-rendered APK facts + crawlable download URL.
- * Keeps version/size/name in HTML even when the engagement popup never opens.
  */
 export function GameApkSnapshot({
   name,

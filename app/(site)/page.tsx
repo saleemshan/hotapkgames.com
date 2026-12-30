@@ -11,7 +11,6 @@ import {
   Zap,
   CreditCard,
   Smartphone,
-  CheckCircle,
 } from "lucide-react";
 
 import { FAQAccordion } from "@/components/mdx/FAQAccordion";
@@ -34,7 +33,6 @@ import {
 import { getSiteReviews } from "@/lib/reviews";
 import {
   absoluteUrl,
-  getOrganizationSchemaId,
   siteConfig,
 } from "@/lib/seo";
 
@@ -91,34 +89,6 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
 };
-
-/** Site-wide aggregate from approved reviews — merged onto `Organization` via `@id` (not `WebSite`; avoids invalid child types in GSC). */
-function HomeReviewSchema() {
-  const reviews = getSiteReviews();
-  if (reviews.length === 0) return null;
-  const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
-  const ratingValue = Math.round(avg * 10) / 10;
-  return (
-    <JsonLd
-      data={{
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": getOrganizationSchemaId(),
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue,
-              ratingCount: reviews.length,
-              bestRating: 5,
-              worstRating: 1,
-            },
-          },
-        ],
-      }}
-    />
-  );
-}
 
 function HowToSchema() {
   return (
@@ -455,14 +425,9 @@ async function InterlinksFooter() {
       <h2 className="mb-4 font-heading text-lg font-bold">
         Download all HotAPK Games APKs — Pakistan 2026
       </h2>
-      <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+      <div className="check-links grid gap-2 sm:grid-cols-2 md:grid-cols-3">
         {games.map((g) => (
-          <Link
-            key={g.slug}
-            href={`/${g.slug}`}
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary"
-          >
-            <CheckCircle className="h-4 w-4 text-green-500" />
+          <Link key={g.slug} href={`/${g.slug}`}>
             {g.title} – Download APK
           </Link>
         ))}
@@ -475,7 +440,6 @@ export default async function HomePage() {
   return (
     <>
       <FAQSchema faqs={homeFAQs} pageUrl={absoluteUrl("/")} />
-      <HomeReviewSchema />
       <HowToSchema />
 
       <section className="relative overflow-hidden border-b border-border bg-linear-to-b from-primary/5 to-transparent py-16 md:py-24">

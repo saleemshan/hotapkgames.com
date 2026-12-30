@@ -1,4 +1,4 @@
-import { Star, StarHalf } from "lucide-react";
+import { Stars } from "./Stars";
 
 interface RatingStarsProps {
   rating: number;
@@ -6,29 +6,18 @@ interface RatingStarsProps {
   size?: "sm" | "md" | "lg";
 }
 
+const TEXT_SIZE = { sm: "text-xs", md: "text-sm", lg: "text-lg" } as const;
+const STAR_SIZE = { sm: 14, md: 16, lg: 24 } as const;
+
 export function RatingStars({ rating, votes, size = "md" }: RatingStarsProps) {
   const fullStars = Math.floor(rating);
-  const hasHalf = rating - fullStars >= 0.3;
-  const emptyStars = 5 - fullStars - (hasHalf ? 1 : 0);
-
-  const iconSize = size === "sm" ? "h-3.5 w-3.5" : size === "lg" ? "h-6 w-6" : "h-4 w-4";
-  const textSize = size === "sm" ? "text-xs" : size === "lg" ? "text-lg" : "text-sm";
+  const filled = fullStars + (rating - fullStars >= 0.3 ? 0.5 : 0);
 
   return (
-    <div className="flex items-center gap-1.5">
-      <div className="flex items-center">
-        {Array.from({ length: fullStars }).map((_, i) => (
-          <Star key={`full-${i}`} className={`${iconSize} fill-yellow-400 text-yellow-400`} />
-        ))}
-        {hasHalf && <StarHalf className={`${iconSize} fill-yellow-400 text-yellow-400`} />}
-        {Array.from({ length: emptyStars }).map((_, i) => (
-          <Star key={`empty-${i}`} className={`${iconSize} text-muted-foreground/30`} />
-        ))}
-      </div>
-      <span className={`${textSize} font-semibold text-yellow-400`}>{rating}</span>
-      {votes !== undefined && (
-        <span className={`${textSize} text-muted-foreground`}>({votes.toLocaleString()})</span>
-      )}
+    <div className={`rating ${TEXT_SIZE[size]}`}>
+      <Stars filled={filled} size={STAR_SIZE[size]} />
+      <b>{rating}</b>
+      {votes !== undefined && <span>({votes.toLocaleString()})</span>}
     </div>
   );
 }

@@ -181,7 +181,9 @@ export function getCategoryLabel(category: string): string {
 
 export function generateCategoryMetadata(
   category: string,
-  page: number = 1,
+  page: number,
+  /** Empty hubs stay `noindex` until a game is added. */
+  gameCount: number,
 ): Metadata {
   const label = getCategoryLabel(category);
   const path =
@@ -209,7 +211,6 @@ export function generateCategoryMetadata(
       url: canonical,
       siteName: siteConfig.name,
     },
-    robots:
-      page > 2 ? { index: false, follow: true } : { index: true, follow: true },
+    robots: { index: page <= 2 && gameCount > 0, follow: true },
   };
 }
