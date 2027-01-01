@@ -21,6 +21,12 @@ describe("buildGameMetaTitle", () => {
     expect(title.match(/APK Download Pakistan 2026/g)?.length).toBe(1);
   });
 
+  it("keeps a title that carries an earlier year", () => {
+    expect(buildGameMetaTitle(sample, new Date("2027-01-01"))).toBe(
+      sample.title,
+    );
+  });
+
   it("appends the suffix when the listing title is a short brand name", () => {
     const title = buildGameMetaTitle(
       { ...sample, title: "WU777 Game" },

@@ -55,19 +55,22 @@ type GameMetaFields = {
   body?: { raw: string };
 };
 
-/** True when the listing title already includes the Pakistan APK-download year phrase. */
-export function titleAlreadyHasPakistanApkYear(title: string, year: number): boolean {
+/**
+ * True when the listing title already includes the Pakistan APK-download year phrase.
+ * Any year counts: matching only the current one doubled every title on 1 January.
+ */
+export function titleAlreadyHasPakistanApkYear(title: string): boolean {
   return (
     /apk\s+download/i.test(title) &&
     /pakistan/i.test(title) &&
-    title.includes(String(year))
+    /\b20\d{2}\b/.test(title)
   );
 }
 
 export function buildGameMetaTitle(game: GameMetaFields, now = new Date()): string {
-  const y = getMetadataYear(now);
   const t = game.title.trim();
-  if (titleAlreadyHasPakistanApkYear(t, y)) return t;
+  if (titleAlreadyHasPakistanApkYear(t)) return t;
+  const y = getMetadataYear(now);
   return `${t} APK Download Pakistan ${y} — Review & Install Guide`;
 }
 

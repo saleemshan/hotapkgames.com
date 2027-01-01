@@ -26,6 +26,8 @@ Newest `updated` dates first. Infer each page's angle from section order and ope
 
 **Games** (newest `updated` first — treat older pages as template-fingerprint risk)
 
+- `content/games/92pkr-game.mdx` → `/92pkr-game`
+- `content/games/98pkr-game.mdx` → `/98pkr-game`
 - `content/games/bat877-game.mdx` → `/bat877-game`
 - `content/games/ac777-game.mdx` → `/ac777-game`
 - `content/games/xp777-game.mdx` → `/xp777-game`

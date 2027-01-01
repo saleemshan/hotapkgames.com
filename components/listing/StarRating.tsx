@@ -19,6 +19,9 @@ export function StarRating({
   className?: string;
 }) {
   const r = clampRating(rating);
+  // Unrated listings carry 0; show nothing instead of "0.0 (0 votes)".
+  if (r === 0) return null;
+
   const full = Math.floor(r);
   const half = r - full >= 0.5 ? 1 : 0;
   const empty = 5 - full - half;

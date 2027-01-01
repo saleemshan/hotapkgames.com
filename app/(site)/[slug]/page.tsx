@@ -64,7 +64,7 @@ export async function generateMetadata({
   const title = buildGameMetaTitle(game);
   const description = buildGameMetaDescription(game);
   const ogImage = absoluteUrl(
-    `/api/og?title=${encodeURIComponent(game.title)}&rating=${game.rating}`,
+    `/api/og?title=${encodeURIComponent(game.title)}${game.rating > 0 ? `&rating=${game.rating}` : ""}`,
   );
   return {
     title,
